@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Fluxos</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/base.css"> 
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/sectors.css">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="stylesheet" href="css/mobile-menu.css">
+    
+    <!-- ⚡ MODO LEVE - CSS DE OTIMIZAÇÃO -->
+    <link rel="stylesheet" href="css/modo-leve.css">
+    
+</head>
+<body>
+    
+    <!-- TELA DE LOGIN -->
+    <div id="login-screen">
+        <div class="card login-container">
+            <h2>ACESSO FLUXOS</h2> 
+            
+            <form onsubmit="handleLogin(event)">
+                <input type="text" id="username" placeholder="Usuário (blips)" required>
+                <input type="password" id="password" placeholder="Senha (blips)" required>
+                
+                <p id="login-error" class="error-message"></p>
+                
+                <button type="submit" class="card-btn active">ENTRAR</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- TELA DE SELEÇÃO DE SETOR -->
+    <div id="sector-selection-screen" class="oculto">
+    </div>
+
+    <!-- APLICAÇÃO PRINCIPAL -->
+    <div id="app-container" class="oculto">
+        
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h2>FAQ CARREGANDO...</h2> 
+            
+            <div id="menu-area-content">
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="main-content">
+            
+            <!-- SISTEMA DE BUSCA -->
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        placeholder="🔍 Buscar no FAQ... (Ctrl + K)"
+                        autocomplete="off"
+                    >
+                    <span class="search-icon-btn">🔍</span>
+                    <button id="search-clear" class="search-clear-btn oculto">✕</button>
+                </div>
+                
+                <!-- RESULTADOS DA BUSCA -->
+                <div id="search-results" class="oculto"></div>
+            </div>
+            
+            <!-- BREADCRUMB (MIGALHAS DE PÃO) -->
+            <div id="breadcrumb" class="oculto"></div>
+            
+            <!-- ÁREA DE CONTEÚDO -->
+            <div id="conteudo">
+                <!-- O conteúdo será carregado aqui dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ⚡ BOTÃO MODO LEVE (Será criado automaticamente pelo JS) -->
+
+    <!-- SCRIPTS -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/loading-breadcrumb.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    
+    <!-- ⚡ MODO LEVE - SISTEMA DE OTIMIZAÇÃO -->
+    <script src="js/modo-leve.js"></script>
+    
+    <script>
+        // Mostra/oculta botão de limpar busca
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('search-clear');
+        
+        if (searchInput && clearBtn) {
+            searchInput.addEventListener('input', (e) => {
+                if (e.target.value.length > 0) {
+                    clearBtn.classList.remove('oculto');
+                } else {
+                    clearBtn.classList.add('oculto');
+                }
+            });
+        }
+        
+        // Fecha resultados ao clicar fora
+        document.addEventListener('click', (e) => {
+            const searchContainer = document.querySelector('.search-container');
+            const searchResults = document.getElementById('search-results');
+            
+            if (searchContainer && searchResults && !searchContainer.contains(e.target)) {
+                searchResults.classList.add('oculto');
+            }
+        });
+
+        // ⚡ EXEMPLO DE USO DOS EVENTOS DO MODO LEVE
+        window.addEventListener('modoLeveEnabled', () => {
+            console.log('🚀 Modo Leve foi ativado! Você pode executar código adicional aqui.');
+        });
+
+        window.addEventListener('modoLeveDisabled', () => {
+            console.log('⚡ Modo Normal foi ativado!');
+        });
+    </script>
+
+    <!-- LIGHTBOX PARA IMAGENS -->
+<div id="lightbox" class="lightbox oculto">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+// Sistema de Lightbox para Imagens
+function initImageLightbox() {
+    // Cria o lightbox se não existir
+    if (!document.getElementById('lightbox')) {
+        const lightboxHTML = `
+            <div id="lightbox" class="lightbox oculto">
+                <span class="lightbox-close">&times;</span>
+                <img class="lightbox-content" id="lightbox-img">
+                <div class="lightbox-caption" id="lightbox-caption"></div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', lightboxHTML);
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.querySelector('.lightbox-close');
+
+    // Função para abrir lightbox
+    function openLightbox(imgSrc, imgAlt) {
+        lightbox.classList.remove('oculto');
+        lightboxImg.src = imgSrc;
+        lightboxCaption.textContent = imgAlt || '';
+        document.body.style.overflow = 'hidden'; // Previne scroll
+    }
+
+    // Função para fechar lightbox
+    function closeLightbox() {
+        lightbox.classList.add('oculto');
+        document.body.style.overflow = ''; // Restaura scroll
+    }
+
+    // Event listeners
+    closeBtn.addEventListener('click', closeLightbox);
+    
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !lightbox.classList.contains('oculto')) {
+            closeLightbox();
+        }
+    });
+
+    // Adiciona listener a todas as imagens dentro de #conteudo
+    document.addEventListener('click', (e) => {
+        if (e.target.tagName === 'IMG' && e.target.closest('#conteudo')) {
+            e.preventDefault();
+            openLightbox(e.target.src, e.target.alt);
+        }
+    });
+}
+
+// Inicializa quando o DOM carregar
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initImageLightbox);
+} else {
+    initImageLightbox();
+}
+</script>
+
+</body>
+</html>
